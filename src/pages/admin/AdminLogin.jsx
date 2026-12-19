@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Lock, User, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import SeoHelmet from '../../components/common/SeoHelmet';
+import SliceLightBackground from '../../components/common/SliceLightBackground';
+import logoImg from '../../assets/MLogo.png';
 
 const AdminLogin = () => {
   const [username, setUsername] = useState('admin');
@@ -27,14 +29,19 @@ const AdminLogin = () => {
     <>
       <SeoHelmet title="Admin Portal Login" />
 
-      <section className="min-h-screen flex items-center justify-center pt-24 pb-16 px-4 bg-radial-hero">
-        <div className="max-w-md w-full glass-card rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-purple-900/50 shadow-2xl relative">
+      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 bg-[#130F21] text-[#FBF9FF] overflow-hidden font-['Poppins']">
+        <SliceLightBackground />
+        <div className="max-w-md w-full glass-card rounded-3xl p-8 sm:p-10 border border-[rgba(224,211,255,0.16)] shadow-2xl relative z-10">
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#9B7EDE] to-[#4B2E83] text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-500/25">
-              <ShieldCheck className="w-8 h-8" />
+            <div className="flex justify-center mb-4">
+              <img
+                src={logoImg}
+                alt="LilacTechSys"
+                className="h-14 sm:h-16 w-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-300"
+              />
             </div>
-            <h1 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
-              LilacTechSys Console
+            <h1 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
+              Console Authentication
             </h1>
             <p className="text-xs text-slate-500 mt-1">
               Secure administrative access for solutions management.

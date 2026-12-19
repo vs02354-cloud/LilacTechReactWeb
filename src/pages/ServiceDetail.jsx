@@ -3,7 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Globe, Smartphone, Code2, Cloud, Palette, Briefcase, 
-  ShieldCheck, Headphones, ArrowRight, CheckCircle2, ChevronRight, Sparkles 
+  ShieldCheck, Headphones, ArrowRight, CheckCircle2, ChevronRight, Sparkles,
+  Zap, Cpu, RefreshCw, Layers, BarChart3
 } from 'lucide-react';
 import SeoHelmet from '../components/common/SeoHelmet';
 import { servicesApi } from '../services/api';
@@ -17,6 +18,12 @@ const iconMap = {
   Briefcase: Briefcase,
   ShieldCheck: ShieldCheck,
   Headphones: Headphones,
+  Sparkles: Sparkles,
+  Zap: Zap,
+  Cpu: Cpu,
+  RefreshCw: RefreshCw,
+  Layers: Layers,
+  BarChart3: BarChart3,
 };
 
 const ServiceDetail = () => {
@@ -61,7 +68,7 @@ const ServiceDetail = () => {
   if (error || !service) {
     return (
       <div className="pt-40 pb-24 max-w-xl mx-auto px-4 text-center">
-        <h2 className="text-2xl font-bold font-['Outfit']">Service Not Found</h2>
+        <h2 className="text-2xl font-bold font-['Poppins']">Service Not Found</h2>
         <p className="text-sm text-slate-500 mt-2">The service practice area you requested does not exist or has been updated.</p>
         <Link to="/services" className="mt-6 inline-block px-6 py-2.5 bg-[#9B7EDE] text-white rounded-xl font-semibold text-sm">
           Return to All Services
@@ -95,7 +102,7 @@ const ServiceDetail = () => {
               <div className="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-[#9B7EDE] flex items-center justify-center mb-6 shadow-md">
                 <Icon className="w-7 h-7" />
               </div>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-['Outfit'] text-slate-900 dark:text-white">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-['Poppins'] text-slate-900 dark:text-white">
                 {service.title}
               </h1>
               <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -124,7 +131,7 @@ const ServiceDetail = () => {
             {/* Left Content Column (8 cols) */}
             <div className="lg:col-span-8 space-y-12">
               <div>
-                <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+                <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-4">
                   Overview & Engineering Approach
                 </h3>
                 <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -134,7 +141,7 @@ const ServiceDetail = () => {
 
               {/* Key Features */}
               <div>
-                <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-6">
+                <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-6">
                   Capabilities & Deliverables
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -154,7 +161,7 @@ const ServiceDetail = () => {
 
               {/* Enterprise Benefits */}
               <div>
-                <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-6">
+                <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-6">
                   Measurable Business Benefits
                 </h3>
                 <div className="space-y-3">
@@ -179,7 +186,7 @@ const ServiceDetail = () => {
             <div className="lg:col-span-4 space-y-8">
               {/* Tech Stack card */}
               <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-purple-900/40">
-                <h4 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+                <h4 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white mb-4">
                   Technologies Utilized
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -196,7 +203,7 @@ const ServiceDetail = () => {
 
               {/* Other Services Navigation */}
               <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-purple-900/40">
-                <h4 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+                <h4 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white mb-4">
                   Explore Other Services
                 </h4>
                 <div className="space-y-2">

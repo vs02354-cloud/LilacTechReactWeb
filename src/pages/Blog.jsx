@@ -75,7 +75,7 @@ const Blog = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Outfit']"
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Poppins']"
           >
             Architecture, Security & <br />
             <span className="text-lilac-gradient">Modern Engineering</span>
@@ -92,7 +92,7 @@ const Blog = () => {
       </section>
 
       {/* Filter and Search Bar */}
-      <section className="py-8 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-purple-950/40 sticky top-16 z-30 backdrop-blur-md">
+      <section className="py-8 bg-[#171228]/80 border-y border-[rgba(224,211,255,0.12)] sticky top-16 z-30 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
@@ -190,7 +190,7 @@ const Blog = () => {
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Outfit'] group-hover:text-[#9B7EDE] transition-colors leading-snug">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Poppins'] group-hover:text-[#9B7EDE] transition-colors leading-snug">
                         {post.title}
                       </h3>
                       <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">

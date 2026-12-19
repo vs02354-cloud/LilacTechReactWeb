@@ -98,7 +98,7 @@ const RequestQuote = () => {
               <Sparkles className="w-3.5 h-3.5 text-[#9B7EDE]" />
               <span>Multi-Step Solution Estimator</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-['Outfit']">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-['Poppins']">
               Request a Custom <span className="text-lilac-gradient">Project Quote</span>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
@@ -149,7 +149,7 @@ const RequestQuote = () => {
                 <div className="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
                   Quote Request Received!
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
@@ -181,7 +181,7 @@ const RequestQuote = () => {
                     className="space-y-6"
                   >
                     <div>
-                      <h3 className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                      <h3 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
                         Step 1: Which core service practice do you need?
                       </h3>
                       <p className="text-xs text-slate-500 mt-1">Select the primary service discipline for your project.</p>
@@ -199,7 +199,7 @@ const RequestQuote = () => {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-bold text-slate-900 dark:text-white font-['Outfit']">
+                            <span className="text-sm font-bold text-slate-900 dark:text-white font-['Poppins']">
                               {s.title}
                             </span>
                             <span
@@ -242,7 +242,7 @@ const RequestQuote = () => {
                     className="space-y-6"
                   >
                     <div>
-                      <h3 className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                      <h3 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
                         Step 2: What is your estimated investment budget?
                       </h3>
                       <p className="text-xs text-slate-500 mt-1">This allows us to calibrate architecture complexity and team allocation.</p>
@@ -260,7 +260,7 @@ const RequestQuote = () => {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-lg font-extrabold text-[#9B7EDE] font-['Outfit']">
+                            <span className="text-lg font-extrabold text-[#9B7EDE] font-['Poppins']">
                               {b.range}
                             </span>
                             <span
@@ -314,7 +314,7 @@ const RequestQuote = () => {
                     className="space-y-6"
                   >
                     <div>
-                      <h3 className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                      <h3 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
                         Step 3: What is your targeted project timeline?
                       </h3>
                       <p className="text-xs text-slate-500 mt-1">Let us know how quickly you plan to initiate and ship.</p>
@@ -332,7 +332,7 @@ const RequestQuote = () => {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
+                            <span className="text-base font-bold text-slate-900 dark:text-white font-['Poppins']">
                               {t.time}
                             </span>
                             <span
@@ -386,7 +386,7 @@ const RequestQuote = () => {
                     className="space-y-6"
                   >
                     <div>
-                      <h3 className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                      <h3 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
                         Step 4: Contact details & project specifications
                       </h3>
                       <p className="text-xs text-slate-500 mt-1">We will send your custom architectural breakdown to this address.</p>

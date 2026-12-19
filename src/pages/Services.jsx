@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Globe, Smartphone, Code2, Cloud, Palette, Briefcase, 
-  ShieldCheck, Headphones, ArrowRight, CheckCircle2, Sparkles 
+  ShieldCheck, Headphones, ArrowRight, CheckCircle2, Sparkles,
+  Zap, Cpu, RefreshCw, Layers, BarChart3
 } from 'lucide-react';
 import SeoHelmet from '../components/common/SeoHelmet';
 import { servicesApi } from '../services/api';
@@ -18,6 +19,12 @@ const iconMap = {
   Briefcase: Briefcase,
   ShieldCheck: ShieldCheck,
   Headphones: Headphones,
+  Sparkles: Sparkles,
+  Zap: Zap,
+  Cpu: Cpu,
+  RefreshCw: RefreshCw,
+  Layers: Layers,
+  BarChart3: BarChart3,
 };
 
 const Services = () => {
@@ -60,7 +67,7 @@ const Services = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Outfit']"
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Poppins']"
           >
             Engineered For Scale. <br />
             <span className="text-lilac-gradient">Built For Impact.</span>
@@ -108,7 +115,7 @@ const Services = () => {
                           <span className="text-xs font-mono font-bold text-slate-400">
                             0{idx + 1} // PRACTICE AREA
                           </span>
-                          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-['Outfit']">
+                          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-['Poppins']">
                             {service.title}
                           </h2>
                         </div>
@@ -191,18 +198,19 @@ const Services = () => {
       </section>
 
       {/* Consultation Banner */}
-      <section className="py-20 bg-slate-900 text-white text-center">
+      <section className="py-20 bg-[#1B1630]/75 backdrop-blur-[2px] border-t border-[rgba(224,211,255,0.12)] text-white text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-extrabold font-['Outfit']">
+          <h2 className="text-3xl font-extrabold font-['Poppins'] text-[#FBF9FF]">
             Unsure Which Architecture Fits Your Horizon?
           </h2>
-          <p className="mt-3 text-sm text-slate-400 max-w-xl mx-auto">
+          <p className="mt-3 text-sm text-[#B6AFC4] max-w-xl mx-auto">
             Book a 30-minute discovery session with our Lead Solutions Architect. We will audit your current bottlenecks and present a phased technology blueprint.
           </p>
           <div className="mt-6 flex justify-center gap-4">
             <Link
               to="/quote"
-              className="px-6 py-3 rounded-xl bg-[#9B7EDE] hover:bg-[#8B6DD0] text-white font-semibold text-sm transition-colors"
+              className="px-6 py-3 rounded-full text-[#171020] font-bold text-sm transition-all hover:-translate-y-0.5 shadow-md"
+              style={{ background: 'linear-gradient(110deg, #E4D2FF, #B48AF8)' }}
             >
               Request Discovery Call
             </Link>

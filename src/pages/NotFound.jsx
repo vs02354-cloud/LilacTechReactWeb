@@ -17,10 +17,10 @@ const NotFound = () => {
             <Compass className="w-10 h-10 animate-spin" style={{ animationDuration: '10s' }} />
           </div>
 
-          <h1 className="text-7xl font-extrabold text-[#9B7EDE] font-['Outfit'] tracking-tight">
+          <h1 className="text-7xl font-extrabold text-[#9B7EDE] font-['Poppins'] tracking-tight">
             404
           </h1>
-          <h2 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mt-2">
+          <h2 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mt-2">
             Page Coordinates Not Found
           </h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">

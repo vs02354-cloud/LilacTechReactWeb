@@ -8,7 +8,7 @@ const FloatingWhatsApp = () => {
   const predefinedMessage = encodeURIComponent(
     'Hello LilacTechSys team! I am interested in discussing an enterprise software/cloud project.'
   );
-  const whatsappUrl = `https://wa.me/18005452283?text=${predefinedMessage}`;
+  const whatsappUrl = `https://wa.me/13689995089?text=${predefinedMessage}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-40">

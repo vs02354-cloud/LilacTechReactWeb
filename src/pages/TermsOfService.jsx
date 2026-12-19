@@ -19,14 +19,14 @@ const TermsOfService = () => {
             <span className="text-[#9B7EDE]">Terms of Service</span>
           </nav>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold font-['Poppins'] text-slate-900 dark:text-white mb-4">
             Terms of Service
           </h1>
           <p className="text-xs text-slate-500 mb-10">Last revised: September 2026</p>
 
           <div className="space-y-8 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             <section>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Outfit']">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Poppins']">
                 1. Acceptance of Terms
               </h2>
               <p>
@@ -35,7 +35,7 @@ const TermsOfService = () => {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Outfit']">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Poppins']">
                 2. Intellectual Property & Code Ownership
               </h2>
               <p>
@@ -44,7 +44,7 @@ const TermsOfService = () => {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Outfit']">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Poppins']">
                 3. Service Level Agreements (SLAs)
               </h2>
               <p>
@@ -53,7 +53,7 @@ const TermsOfService = () => {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Outfit']">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-['Poppins']">
                 4. Governing Law & Jurisdiction
               </h2>
               <p>

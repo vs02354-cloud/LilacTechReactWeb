@@ -10,6 +10,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import FloatingWhatsApp from './components/common/FloatingWhatsApp';
 import CookieBanner from './components/common/CookieBanner';
+import SliceLightBackground from './components/common/SliceLightBackground';
 
 // Public Pages
 import Home from './pages/Home';
@@ -36,25 +37,36 @@ import AdminProjects from './pages/admin/AdminProjects';
 import AdminBlogs from './pages/admin/AdminBlogs';
 import AdminCareers from './pages/admin/AdminCareers';
 import AdminSubmissions from './pages/admin/AdminSubmissions';
+import AdminHomepage from './pages/admin/AdminHomepage';
 
-// Scroll to top helper
+// Scroll to top or hash helper
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 
 // Public Layout
 const PublicLayout = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#080711] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col bg-[#130F21] text-[#FBF9FF] overflow-x-hidden font-['Poppins'] transition-colors duration-200">
+      <SliceLightBackground />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Outlet />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
       <FloatingWhatsApp />
       <CookieBanner />
     </div>
@@ -100,6 +112,7 @@ function App() {
                   <Route path="blogs" element={<AdminBlogs />} />
                   <Route path="careers" element={<AdminCareers />} />
                   <Route path="submissions" element={<AdminSubmissions />} />
+                  <Route path="homepage" element={<AdminHomepage />} />
                 </Route>
 
                 {/* Catch-all 404 */}

@@ -88,7 +88,7 @@ const AdminServices = () => {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
               Services Portfolio Management
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -118,7 +118,7 @@ const AdminServices = () => {
         {/* Modal / Form if editing or adding */}
         {(editingService !== null || formData.title) && (
           <div className="glass-card rounded-2xl p-6 border border-[#9B7EDE]/40 space-y-4">
-            <h3 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white">
               {editingService ? `Edit Service: ${editingService.title}` : 'Add New Practice Area'}
             </h3>
             <form onSubmit={handleSave} className="space-y-4">
@@ -165,6 +165,38 @@ const AdminServices = () => {
                   onChange={(e) => setFormData({ ...formData, detailedDescription: e.target.value })}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"
                 />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Icon</label>
+                  <select
+                    value={formData.icon}
+                    onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  >
+                    <option value="Sparkles">Sparkles (✧ AI Development)</option>
+                    <option value="Zap">Zap (✦ Generative AI)</option>
+                    <option value="Cpu">Cpu (◎ AI Agents)</option>
+                    <option value="RefreshCw">RefreshCw (⟳ AI Automation)</option>
+                    <option value="Layers">Layers (▣ SaaS Solutions)</option>
+                    <option value="Globe">Globe (⌘ Web Development)</option>
+                    <option value="Smartphone">Smartphone (▯ Mobile Apps)</option>
+                    <option value="Cloud">Cloud (☁ Cloud Solutions)</option>
+                    <option value="BarChart3">BarChart3 (▥ Data Analytics)</option>
+                    <option value="ShieldCheck">ShieldCheck (◇ Cybersecurity)</option>
+                    <option value="Briefcase">Briefcase (⌁ AI Consulting)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Display Order</label>
+                  <input
+                    type="number"
+                    value={formData.displayOrder}
+                    onChange={(e) => setFormData({ ...formData, displayOrder: parseInt(e.target.value, 10) || 0 })}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"
+                  />
+                </div>
               </div>
 
               <div className="flex items-center gap-4">

@@ -87,7 +87,7 @@ const AdminSubmissions = () => {
       <div className="space-y-6">
         {/* Header bar */}
         <div>
-          <h1 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
             Lead Capture & Submissions
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">

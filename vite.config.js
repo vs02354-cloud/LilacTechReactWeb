@@ -12,9 +12,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'https://lilac-dgwy.onrender.com',
+        target: 'http://localhost:5056',
         changeOrigin: true,
-        secure: true,
+        secure: false,
       }
     }
   }

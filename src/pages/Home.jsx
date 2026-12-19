@@ -1,47 +1,52 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  ArrowRight, CheckCircle2, ShieldCheck, Zap, Layers, Sparkles, 
-  Globe, Smartphone, Code2, Cloud, Palette, Briefcase, Headphones, 
-  TrendingUp, Award, Users, Star, ArrowUpRight 
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import SeoHelmet from '../components/common/SeoHelmet';
-import { servicesApi, projectsApi, blogApi, testimonialsApi } from '../services/api';
-import { CardSkeleton, ProjectSkeleton } from '../components/common/SkeletonLoader';
+import { homepageApi } from '../services/api';
+import { CardSkeleton } from '../components/common/SkeletonLoader';
 
-const iconMap = {
-  Globe: Globe,
-  Smartphone: Smartphone,
-  Code2: Code2,
-  Cloud: Cloud,
-  Palette: Palette,
-  Briefcase: Briefcase,
-  ShieldCheck: ShieldCheck,
-  Headphones: Headphones,
+const serviceGlyphMap = {
+  'ai-development': '✧',
+  'generative-ai': '✦',
+  'ai-agents': '◎',
+  'ai-automation': '⟳',
+  'saas-solutions': '▣',
+  'web-development': '⌘',
+  'mobile-app-development': '▯',
+  'cloud-and-devops': '☁',
+  'cloud-solutions': '☁',
+  'data-analytics': '▥',
+  'cybersecurity': '◇',
+  'it-consulting': '⌁',
+  'ai-consulting': '⌁',
+  Sparkles: '✧',
+  Zap: '✦',
+  Cpu: '◎',
+  RefreshCw: '⟳',
+  Layers: '▣',
+  Globe: '⌘',
+  Smartphone: '▯',
+  Cloud: '☁',
+  BarChart3: '▥',
+  ShieldCheck: '◇',
+  Briefcase: '⌁',
+  Code2: '⌘',
+  Palette: '✦',
+  Headphones: '◎',
 };
 
 const Home = () => {
   const [services, setServices] = useState([]);
-  const [featuredProjects, setFeaturedProjects] = useState([]);
-  const [recentBlogs, setRecentBlogs] = useState([]);
-  const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [servicesRes, projectsRes, blogsRes, testimonialsRes] = await Promise.all([
-          servicesApi.getAll(),
-          projectsApi.getFeatured(),
-          blogApi.getRecent(3),
-          testimonialsApi.getAll(true),
-        ]);
-
-        if (servicesRes.success) setServices(servicesRes.data);
-        if (projectsRes.success) setFeaturedProjects(projectsRes.data);
-        if (blogsRes.success) setRecentBlogs(blogsRes.data);
-        if (testimonialsRes.success) setTestimonials(testimonialsRes.data);
+        const res = await homepageApi.getOverview();
+        if (res.success && res.data) {
+          setServices(res.data.services || []);
+        }
       } catch (err) {
         console.error('Error fetching home data:', err);
       } finally {
@@ -51,580 +56,355 @@ const Home = () => {
     fetchData();
   }, []);
 
-  const stats = [
-    { value: '120+', label: 'Enterprise Projects Delivered' },
-    { value: '99.99%', label: 'Cloud Infrastructure SLA' },
-    { value: '98%', label: 'Client Retention Rate' },
-    { value: '45+', label: 'Senior Engineers & Architects' },
+  const whyChooseItems = [
+    {
+      title: 'Business-first approach',
+      desc: 'Every solution begins with understanding your goals, challenges, and customers. We focus on technology that serves a clear business purpose.',
+    },
+    {
+      title: 'AI-driven innovation',
+      desc: 'We bring together AI, automation, and modern software development to help businesses work more efficiently.',
+    },
+    {
+      title: 'End-to-end capabilities',
+      desc: 'From strategy and development to deployment and ongoing improvement, we support your technology journey across multiple digital disciplines.',
+    },
+    {
+      title: 'India and Canada presence',
+      desc: 'Our presence across two markets supports businesses seeking technology solutions, development expertise, and digital transformation.',
+    },
+    {
+      title: 'Built for growth',
+      desc: 'We design solutions with scalability, adaptability, and long-term business needs in mind, helping your technology evolve as your organization grows.',
+    },
   ];
 
-  const techCategories = [
-    { title: 'Frontend & Web', techs: ['React.js', 'Vite', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Redux / Zustand'] },
-    { title: 'Backend & APIs', techs: ['C# / .NET 9', 'ASP.NET Core', 'Node.js', 'Python', 'gRPC', 'RESTful APIs'] },
-    { title: 'Cloud & DevOps', techs: ['AWS', 'Microsoft Azure', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions'] },
-    { title: 'Databases & Message Queues', techs: ['PostgreSQL', 'Redis', 'TimescaleDB', 'Apache Kafka', 'RabbitMQ'] },
+  const processSteps = [
+    {
+      num: '01 / DISCOVER',
+      title: 'Discover',
+      desc: 'We understand your business, identify challenges, and define the goals your technology needs to achieve.',
+    },
+    {
+      num: '02 / DESIGN',
+      title: 'Design',
+      desc: 'We develop a tailored solution strategy, define the technical architecture, and plan the user experience.',
+    },
+    {
+      num: '03 / DEVELOP',
+      title: 'Develop',
+      desc: 'Our development process transforms your requirements into functional, reliable, and scalable technology.',
+    },
+    {
+      num: '04 / DELIVER',
+      title: 'Deploy and optimize',
+      desc: 'We bring your solution to life, monitor its performance, and identify opportunities for continuous improvement.',
+    },
   ];
 
-  const clientLogos = [
-    { name: 'Aura Financial', tag: 'Fintech Global' },
-    { name: 'ApexHealth', tag: 'Healthcare Network' },
-    { name: 'OmniSupply', tag: 'IoT Logistics' },
-    { name: 'DefenSys Corp', tag: 'Cyber Defense' },
-    { name: 'NexaPay', tag: 'Digital Payments' },
-    { name: 'Veloce Retail', tag: 'Omnichannel Retail' },
+  const industries = [
+    'Education and EdTech',
+    'Healthcare and HealthTech',
+    'Retail and E-commerce',
+    'Finance and FinTech',
+    'Manufacturing and Logistics',
+    'Hospitality and Tourism',
+    'Professional and Business Services',
+    'Startups and Technology Companies',
   ];
 
   return (
-    <>
+    <div className="relative text-[#FBF9FF] font-['Poppins']">
       <SeoHelmet
-        title="Smart IT Solutions. Seamless Digital Growth."
-        description="LilacTechSys is an enterprise digital solutions partner specializing in cloud engineering, custom software, cybersecurity, and high-performance web systems."
+        title="AI Development & Digital Solutions Company"
+        description="Discover AI development, generative AI, AI agents, automation, SaaS, web and mobile apps, cloud, data analytics, and cybersecurity solutions. Serving businesses in India and Canada."
       />
 
       {/* HERO SECTION */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-radial-hero">
-        {/* Glow Spheres */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-[#9B7EDE]/20 to-[#4B2E83]/15 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-300/50 dark:border-purple-800/60 bg-purple-50/70 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-6 shadow-sm"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#9B7EDE]" />
-            <span>Smart IT Solutions. Seamless Digital Growth.</span>
-          </motion.div>
+      <section
+        id="home"
+        className="relative z-10 overflow-hidden pt-32 pb-20 md:pt-40 md:pb-24"
+      >
+        {/* Concentric architectural orbital rings */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[170px] top-[55px] h-[520px] w-[520px] rounded-full border border-[rgba(202,174,255,0.14)]"
+          style={{
+            boxShadow:
+              '0 0 0 45px rgba(202,174,255,0.025), 0 0 0 95px rgba(202,174,255,0.02)',
+          }}
+        />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-5xl mx-auto leading-[1.12]"
-          >
-            We Architect Scalable <br className="hidden sm:inline" />
-            <span className="text-lilac-gradient">Digital Systems</span> for Enterprise Growth
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed"
-          >
-            LilacTechSys empowers high-growth companies with resilient cloud infrastructure, custom enterprise software, zero-trust cybersecurity, and frictionless web & mobile platforms.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto"
-          >
-            <Link
-              to="/quote"
-              id="hero-get-consultation-btn"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#9B7EDE] to-[#4B2E83] hover:from-[#8B6DD0] hover:to-[#3F2570] text-white font-semibold text-base shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+        <div className="max-w-[1160px] mx-auto px-6 relative z-10">
+          <div className="max-w-[790px]">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#1C162E]/80 border border-[rgba(199,167,255,0.22)] text-[#C7A7FF] text-[0.74rem] font-extrabold tracking-[0.18em] uppercase backdrop-blur-sm"
             >
-              <span>Get a Free Consultation</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              AI Innovation · Digital Transformation · Business Growth
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="mt-5 mb-5 text-[clamp(2.5rem,6vw,4.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#FBF9FF]"
+            >
+              Building Intelligent Technology for a{' '}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(100deg, #F0E6FF, #B58AF7 65%, #8C6CE0)',
+                }}
+              >
+                Smarter Future.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.16 }}
+              className="max-w-[700px] text-[#C1B9D0] text-[1.06rem] leading-[1.7]"
+            >
+              LilacTechSys helps businesses innovate, automate, and scale through AI-powered solutions, intelligent automation, and next-generation digital technologies. From custom AI development and SaaS platforms to web applications, cloud solutions, and data intelligence, we turn complex challenges into meaningful digital experiences.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.24 }}
+              className="mt-8 flex flex-wrap gap-3.5"
+            >
+              <a
+                href="#services"
+                id="hero-explore-services-btn"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.92rem] font-bold text-[#171020] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(172,126,255,0.28)]"
+                style={{
+                  background: 'linear-gradient(110deg, #E4D2FF, #B48AF8)',
+                }}
+              >
+                <span>Explore Our Services</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <Link
+                to="/quote"
+                id="hero-get-consultation-btn"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.92rem] font-bold text-[#F3EDFF] border border-[rgba(218,199,255,0.28)] bg-[#191427]/75 hover:bg-[#231C36] hover:border-[#C7A7FF]/50 hover:-translate-y-0.5 transition-all duration-200 backdrop-blur-sm"
+              >
+                <span>Start a Project</span>
+              </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.32 }}
+              className="mt-12 flex items-center gap-3 text-[#C5BDCF] text-[0.9rem]"
+            >
+              <span className="inline-block w-9 h-px bg-[#C7A7FF]" />
+              <span>India</span>
+              <span>·</span>
+              <span>Canada</span>
+              <span>·</span>
+              <span>Global Reach</span>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHO WE ARE / ABOUT SECTION */}
+      <section
+        id="about"
+        className="relative z-10 py-24 bg-[#171228]/65 backdrop-blur-[3px] border-y border-[rgba(224,211,255,0.12)]"
+      >
+        <div className="max-w-[1160px] mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-[72px] items-start">
+            <div className="lg:sticky lg:top-28">
+              <div className="text-[#C7A7FF] text-[0.76rem] font-extrabold tracking-[0.18em] uppercase">
+                Who We Are
+              </div>
+              <h2 className="mt-3 mb-4 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#FBF9FF]">
+                Technology that transforms possibilities into progress.
+              </h2>
+
+              <div className="grid grid-cols-2 gap-3 mt-7">
+                <div className="p-[18px] rounded-2xl border border-[rgba(224,211,255,0.14)] bg-[#171326]/90 backdrop-blur-sm">
+                  <strong className="block text-[#C7A7FF] text-[1.35rem] font-extrabold">
+                    AI-first
+                  </strong>
+                  <span className="text-[#A9A3B5] text-[0.83rem]">
+                    Intelligent innovation
+                  </span>
+                </div>
+                <div className="p-[18px] rounded-2xl border border-[rgba(224,211,255,0.14)] bg-[#171326]/90 backdrop-blur-sm">
+                  <strong className="block text-[#C7A7FF] text-[1.35rem] font-extrabold">
+                    Global
+                  </strong>
+                  <span className="text-[#A9A3B5] text-[0.83rem]">
+                    India and Canada presence
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4 text-[#B6AFC4] text-[1rem] leading-[1.74]">
+              <p>
+                LilacTechSys is a technology and innovation company dedicated to helping businesses navigate the evolving digital landscape. By combining artificial intelligence, software engineering, and strategic thinking, we develop solutions that simplify operations, enhance productivity, and create new opportunities for growth.
+              </p>
+              <p>
+                Our expertise spans AI development, generative AI, intelligent agents, business automation, SaaS platforms, web and mobile applications, cloud infrastructure, data analytics, and cybersecurity.
+              </p>
+              <p>
+                With a presence in India and Canada, we bring together global perspectives, technical expertise, and a commitment to delivering technology that creates real business value.
+              </p>
+              <p>
+                Our approach is simple: understand your challenges, build the right solution, and help your business move forward with confidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE DO / DYNAMIC SERVICES FROM DATABASE */}
+      <section
+        id="services"
+        className="relative z-10 py-24 bg-[#1B1630]/70 backdrop-blur-[2px] border-b border-[rgba(224,211,255,0.12)]"
+      >
+        <div className="max-w-[1160px] mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-[720px]">
+              <div className="text-[#C7A7FF] text-[0.76rem] font-extrabold tracking-[0.18em] uppercase">
+                What We Do
+              </div>
+              <h2 className="mt-3 mb-3.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#FBF9FF]">
+                Comprehensive technology solutions.{' '}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(100deg, #F0E6FF, #B58AF7 65%, #8C6CE0)',
+                  }}
+                >
+                  One trusted partner.
+                </span>
+              </h2>
+              <p className="text-[#B6AFC4] text-[1rem]">
+                LilacTechSys brings together AI innovation, software development, and digital expertise to help businesses solve problems, improve efficiency, and build for the future.
+              </p>
+            </div>
 
             <Link
               to="/services"
-              id="hero-explore-services-btn"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-slate-300 dark:border-purple-800/70 bg-white/70 dark:bg-purple-950/30 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-purple-900/40 font-medium text-base transition-all flex items-center justify-center"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C7A7FF] hover:underline shrink-0"
             >
-              Explore Services
+              <span>View Detailed Capabilities</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
-
-          {/* Trust Badges */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>Zero-Downtime Migration</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>SOC 2 & ISO 27001 Standards</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>Dedicated Enterprise SLAs</span>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS COUNTER BAR */}
-      <section className="py-12 bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-purple-950/40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="space-y-1"
-              >
-                <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#9B7EDE] font-['Outfit']">
-                  {stat.value}
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CORE SERVICES OVERVIEW */}
-      <section className="py-24 bg-slate-50/50 dark:bg-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
-              What We Do Best
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
-              Complete Digital & IT Engineering Services
-            </h2>
-            <p className="mt-4 text-base text-slate-600 dark:text-slate-400">
-              We design, build, deploy, and safeguard mission-critical systems with speed and precision.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {loading ? (
-              Array.from({ length: 8 }).map((_, i) => <CardSkeleton key={i} />)
+              Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)
             ) : (
               services.map((service, idx) => {
-                const IconComponent = iconMap[service.icon] || Globe;
+                const glyph =
+                  serviceGlyphMap[service.slug] ||
+                  serviceGlyphMap[service.icon] ||
+                  '✧';
                 return (
-                  <motion.div
-                    key={service.slug}
-                    initial={{ opacity: 0, y: 20 }}
+                  <motion.article
+                    key={service.id || service.slug}
+                    initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: idx * 0.05 }}
-                    className="glass-card rounded-2xl p-6 flex flex-col justify-between group relative overflow-hidden"
+                    transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.3) }}
+                    className="group min-h-[250px] p-6 rounded-[18px] border border-[rgba(224,211,255,0.14)] backdrop-blur-md flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-[rgba(199,167,255,0.52)] hover:shadow-[0_16px_40px_rgba(124,92,224,0.18)]"
+                    style={{
+                      background:
+                        'linear-gradient(145deg, rgba(31,24,49,0.9), rgba(20,16,33,0.92))',
+                    }}
                   >
                     <div>
-                      <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-[#9B7EDE] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#9B7EDE] group-hover:text-white transition-all duration-300">
-                        <IconComponent className="w-6 h-6" />
+                      <div className="w-[43px] h-[43px] mb-5 rounded-[13px] grid place-items-center text-[#C7A7FF] bg-[rgba(187,145,255,0.14)] border border-[rgba(199,167,255,0.18)] text-[1.2rem]">
+                        {glyph}
                       </div>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Outfit'] group-hover:text-[#9B7EDE] transition-colors">
+                      <h3 className="text-[1.12rem] font-bold tracking-[-0.02em] text-[#FBF9FF] mb-2.5 group-hover:text-[#C7A7FF] transition-colors">
                         {service.title}
                       </h3>
-                      <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                      <p className="text-[#A9A3B5] text-[0.91rem] leading-[1.62]">
                         {service.shortDescription}
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-purple-900/30 flex items-center justify-between">
+                    <div className="mt-5 pt-3 border-t border-[rgba(224,211,255,0.08)] flex items-center justify-between">
                       <Link
                         to={`/services/${service.slug}`}
-                        className="text-xs font-semibold text-purple-600 dark:text-purple-300 hover:text-purple-800 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                        className="text-xs font-semibold text-[#C7A7FF] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                       >
-                        <span>Learn More</span>
+                        <span>Explore Solution</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                      <span className="text-[10px] font-mono text-slate-400">
-                        0{idx + 1}
+                      <span className="text-[11px] font-mono text-[#827B8D]">
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
-                  </motion.div>
+                  </motion.article>
                 );
               })
             )}
           </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 text-sm font-semibold transition-all"
-            >
-              <span>Explore Detailed Service Capabilities</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="py-24 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-purple-950/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div>
-              <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
-                The LilacTechSys Advantage
+      {/* WHY CHOOSE US / THE DIFFERENCE WE BRING */}
+      <section id="why-us" className="relative z-10 py-24 bg-[#151125]/65">
+        <div className="max-w-[1160px] mx-auto px-6">
+          <div className="max-w-[720px] mb-10">
+            <div className="text-[#C7A7FF] text-[0.76rem] font-extrabold tracking-[0.18em] uppercase">
+              The Difference We Bring
+            </div>
+            <h2 className="mt-3 mb-3.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#FBF9FF]">
+              Technology built around{' '}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(100deg, #F0E6FF, #B58AF7 65%, #8C6CE0)',
+                }}
+              >
+                your business.
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
-                Why Enterprise Leaders Trust LilacTechSys
-              </h2>
-              <p className="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                We combine deep architectural mastery with rapid agile delivery. Rather than simply delivering code, we become your long-term technology catalysts.
-              </p>
-
-              <div className="mt-8 space-y-4">
-                {[
-                  {
-                    title: 'Security-First Architecture',
-                    desc: 'Zero-trust networks, automated vulnerability pipelines, and rigorous OWASP compliance embedded from Day 1.',
-                    icon: ShieldCheck,
-                  },
-                  {
-                    title: 'Sub-Second High Concurrency',
-                    desc: 'Distributed PostgreSQL, Redis cache tiers, and event queues designed to effortlessly sustain 100k+ concurrent requests.',
-                    icon: Zap,
-                  },
-                  {
-                    title: 'Senior Dedicated Engineering Squads',
-                    desc: 'Direct collaboration with senior architects and full-stack specialists with zero junior developer turnover.',
-                    icon: Users,
-                  },
-                  {
-                    title: 'Transparent 100% IP Ownership',
-                    desc: 'Complete source code ownership, zero vendor lock-in, and turnkey automated CI/CD handoff.',
-                    icon: Award,
-                  },
-                ].map((item, idx) => {
-                  const Icon = item.icon;
-                  return (
-                    <motion.div
-                      key={item.title}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.35, delay: idx * 0.1 }}
-                      className="flex items-start gap-4 p-4 rounded-xl border border-slate-100 dark:border-purple-900/30 bg-slate-50/60 dark:bg-purple-950/20"
-                    >
-                      <div className="p-2.5 rounded-lg bg-[#9B7EDE]/15 text-[#9B7EDE] shrink-0 mt-0.5">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white font-['Outfit']">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Visual Architecture Showcase */}
-            <div className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-r from-[#9B7EDE]/20 to-[#4B2E83]/20 rounded-3xl blur-2xl pointer-events-none" />
-              <div className="relative rounded-2xl glass-card bg-slate-900 text-white p-6 sm:p-8 border border-purple-500/20 shadow-2xl">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-500" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                  </div>
-                  <span className="text-xs font-mono text-purple-300">
-                    LilacTechSys Enterprise Mesh v2.6
-                  </span>
-                </div>
-
-                <div className="mt-6 space-y-4 font-mono text-xs">
-                  <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-between">
-                    <span className="text-slate-400">Target Framework</span>
-                    <span className="text-emerald-400 font-bold">.NET 9 + React 18</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-between">
-                    <span className="text-slate-400">Database Engine</span>
-                    <span className="text-cyan-400 font-bold">PostgreSQL 16 High-Availability</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-between">
-                    <span className="text-slate-400">Security Model</span>
-                    <span className="text-purple-300 font-bold">Zero-Trust + JWT Claims</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-between">
-                    <span className="text-slate-400">Average Clearing Latency</span>
-                    <span className="text-amber-400 font-bold">&lt; 180 ms</span>
-                  </div>
-                </div>
-
-                <div className="mt-8 p-4 rounded-xl bg-gradient-to-r from-[#9B7EDE]/20 to-[#4B2E83]/30 border border-purple-400/30 flex items-center justify-between">
-                  <div>
-                    <div className="text-xs text-purple-200">Guaranteed Response SLA</div>
-                    <div className="text-lg font-bold text-white font-['Outfit']">15-Minute Critical Window</div>
-                  </div>
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
-                    ✓
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TECH STACK GRID */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
-              Proven Modern Technologies
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
-              Battle-Tested Enterprise Tooling
             </h2>
-            <p className="mt-4 text-base text-slate-600 dark:text-slate-400">
-              We leverage modern, industry-standard languages and frameworks to ensure stability and long-term maintainability.
+            <p className="text-[#B6AFC4] text-[1rem]">
+              Technology should do more than solve immediate problems. It should create lasting value, open new opportunities, and help businesses adapt to a changing world.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {techCategories.map((cat, idx) => (
-              <motion.div
-                key={cat.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.1 }}
-                className="glass-card rounded-2xl p-6"
-              >
-                <h4 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit'] pb-3 mb-4 border-b border-slate-100 dark:border-purple-900/30">
-                  {cat.title}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {cat.techs.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/40"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURED PROJECTS */}
-      <section className="py-24 bg-slate-50/50 dark:bg-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-            <div>
-              <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
-                Proven Track Record
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
-                Featured Case Studies
-              </h2>
-            </div>
-            <Link
-              to="/portfolio"
-              className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-sm font-semibold text-purple-600 dark:text-purple-300 hover:text-purple-800"
-            >
-              <span>View All Projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {loading ? (
-              Array.from({ length: 2 }).map((_, i) => <ProjectSkeleton key={i} />)
-            ) : (
-              featuredProjects.slice(0, 4).map((project, idx) => (
-                <motion.div
-                  key={project.slug}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="glass-card rounded-2xl overflow-hidden group flex flex-col"
-                >
-                  <div className="relative h-60 overflow-hidden bg-slate-800">
-                    <img
-                      src={project.thumbnailUrl}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-purple-950/90 text-purple-700 dark:text-purple-200 backdrop-blur-md">
-                      {project.categoryName || 'Enterprise'}
-                    </span>
-                    <span className="absolute bottom-4 left-4 text-xs font-mono text-purple-200">
-                      Client: {project.clientName}
-                    </span>
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white font-['Outfit'] group-hover:text-[#9B7EDE] transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-purple-900/30 flex items-center justify-between">
-                      <Link
-                        to={`/portfolio/${project.slug}`}
-                        className="text-xs font-semibold text-purple-600 dark:text-purple-300 hover:text-purple-800 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                      >
-                        <span>Read Case Study</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#9B7EDE] transition-colors" />
-                    </div>
-                  </div>
-                </motion.div>
-              ))
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* CLIENT TESTIMONIALS */}
-      <section className="py-24 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-purple-950/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
-              Endorsements & Trust
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
-              What Our Enterprise Clients Say
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {testimonials.map((t, idx) => (
-              <motion.div
-                key={t.clientName}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className="glass-card rounded-2xl p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-amber-400 mb-4">
-                    {Array.from({ length: t.rating || 5 }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed">
-                    "{t.content}"
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-purple-900/30 flex items-center gap-3">
-                  <img
-                    src={t.avatarUrl}
-                    alt={t.clientName}
-                    className="w-10 h-10 rounded-full object-cover border border-purple-300 dark:border-purple-800"
-                  />
-                  <div>
-                    <h5 className="text-xs font-bold text-slate-900 dark:text-white font-['Outfit']">
-                      {t.clientName}
-                    </h5>
-                    <p className="text-[11px] text-slate-500 dark:text-purple-300/80">
-                      {t.clientTitle}, {t.companyName}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* CLIENT LOGO MARQUEE */}
-          <div className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 text-center">
-            <p className="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-6">
-              Powering Forward-Thinking Global Brands
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-75">
-              {clientLogos.map((client) => (
-                <div key={client.name} className="flex flex-col items-center">
-                  <span className="font-extrabold text-base sm:text-lg text-slate-800 dark:text-slate-200 font-['Outfit']">
-                    {client.name}
-                  </span>
-                  <span className="text-[10px] text-purple-500 font-medium">
-                    {client.tag}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* LATEST BLOG POSTS */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-            <div>
-              <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
-                Thought Leadership
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
-                Latest Insights & Research
-              </h2>
-            </div>
-            <Link
-              to="/blog"
-              className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-sm font-semibold text-purple-600 dark:text-purple-300 hover:text-purple-800"
-            >
-              <span>Explore All Articles</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentBlogs.map((post, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {whyChooseItems.map((item, idx) => (
               <motion.article
-                key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
+                key={item.title}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.1 }}
-                className="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between"
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                className="flex gap-4 p-6 rounded-2xl border border-[rgba(224,211,255,0.14)] bg-[#171326]/85 backdrop-blur-sm hover:border-[rgba(199,167,255,0.35)] transition-colors"
               >
+                <span className="flex-none w-[30px] h-[30px] rounded-full grid place-items-center text-[#C7A7FF] bg-[rgba(187,145,255,0.16)] border border-[rgba(199,167,255,0.2)]">
+                  <Check className="w-4 h-4" />
+                </span>
                 <div>
-                  <div className="h-48 overflow-hidden bg-slate-800">
-                    <img
-                      src={post.coverImageUrl}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
-                      <span className="text-[#9B7EDE] font-semibold">{post.categoryName}</span>
-                      <span>{post.readTimeMinutes} min read</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Outfit'] group-hover:text-[#9B7EDE] transition-colors leading-snug">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2">
-                  <Link
-                    to={`/blog/${post.slug}`}
-                    className="text-xs font-semibold text-purple-600 dark:text-purple-300 hover:text-purple-800 flex items-center gap-1"
-                  >
-                    <span>Read Full Article</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <h3 className="text-[1.02rem] font-bold text-[#FBF9FF] mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#A9A3B5] text-[0.9rem] leading-[1.62]">
+                    {item.desc}
+                  </p>
                 </div>
               </motion.article>
             ))}
@@ -632,42 +412,158 @@ const Home = () => {
         </div>
       </section>
 
-      {/* FINAL HIGH-IMPACT CTA */}
-      <section className="py-20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-r from-[#9B7EDE] via-[#7B5BC0] to-[#4B2E83] text-white p-8 sm:p-12 md:p-16 relative overflow-hidden shadow-2xl">
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="relative z-10 max-w-2xl">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-purple-200">
-                Ready For Seamless Scale?
+      {/* PROCESS SECTION / HOW WE WORK */}
+      <section
+        id="approach"
+        className="relative z-10 py-24 bg-[#1B1630]/70 backdrop-blur-[2px] border-y border-[rgba(224,211,255,0.12)]"
+      >
+        <div className="max-w-[1160px] mx-auto px-6">
+          <div className="max-w-[720px] mb-10">
+            <div className="text-[#C7A7FF] text-[0.76rem] font-extrabold tracking-[0.18em] uppercase">
+              How We Work
+            </div>
+            <h2 className="mt-3 mb-3.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#FBF9FF]">
+              From your idea to a{' '}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(100deg, #F0E6FF, #B58AF7 65%, #8C6CE0)',
+                }}
+              >
+                real-world solution.
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mt-3 font-['Outfit'] leading-tight">
-                Let's Build Your Next Digital Advantage Together.
-              </h2>
-              <p className="mt-4 text-purple-100 text-sm sm:text-base leading-relaxed">
-                Connect with our senior architects for an in-depth code audit, cloud roadmap, or custom development proposal tailored to your enterprise deadlines.
-              </p>
+            </h2>
+            <p className="text-[#B6AFC4] text-[1rem]">
+              We follow a structured, collaborative approach to ensure every project is aligned with your vision and delivers meaningful results.
+            </p>
+          </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
-                <Link
-                  to="/quote"
-                  id="final-cta-request-quote-btn"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-purple-900 font-bold hover:bg-purple-50 transition-colors shadow-lg shadow-purple-950/20 text-center"
-                >
-                  Request a Custom Quote
-                </Link>
-                <Link
-                  to="/contact"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-white/40 text-white font-medium hover:bg-white/10 transition-colors text-center"
-                >
-                  Schedule Intro Call
-                </Link>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {processSteps.map((step, idx) => (
+              <motion.article
+                key={step.num}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                className="p-6 rounded-b-2xl border border-[rgba(224,211,255,0.12)] border-t-2 border-t-[#B48AF8] backdrop-blur-sm"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(31,24,49,0.82), rgba(20,16,34,0.65))',
+                }}
+              >
+                <div className="text-[#C7A7FF] text-[0.78rem] font-extrabold tracking-[0.15em]">
+                  {step.num}
+                </div>
+                <h3 className="mt-4 mb-2 text-lg font-bold text-[#FBF9FF]">
+                  {step.title}
+                </h3>
+                <p className="text-[#A9A3B5] text-[0.9rem] leading-[1.62]">
+                  {step.desc}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INDUSTRIES SECTION */}
+      <section id="industries" className="relative z-10 py-24 bg-[#151125]/65">
+        <div className="max-w-[1160px] mx-auto px-6">
+          <div className="max-w-[720px] mb-8">
+            <div className="text-[#C7A7FF] text-[0.76rem] font-extrabold tracking-[0.18em] uppercase">
+              Industries We Support
+            </div>
+            <h2 className="mt-3 mb-3.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#FBF9FF]">
+              Technology solutions for{' '}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(100deg, #F0E6FF, #B58AF7 65%, #8C6CE0)',
+                }}
+              >
+                diverse business needs.
+              </span>
+            </h2>
+            <p className="text-[#B6AFC4] text-[1rem]">
+              We work with businesses across industries to explore new possibilities, streamline operations, and build better digital experiences.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5 my-7">
+            {industries.map((industry) => (
+              <span
+                key={industry}
+                className="px-4 py-2.5 rounded-full border border-[rgba(224,211,255,0.16)] bg-[#1A1529]/80 text-[#DDD5E9] text-[0.9rem] hover:border-[#C7A7FF] hover:bg-[#241C38] hover:text-[#C7A7FF] transition-colors cursor-default backdrop-blur-sm"
+              >
+                {industry}
+              </span>
+            ))}
+          </div>
+
+          <p className="max-w-[790px] text-[#A9A3B5] text-[1rem]">
+            Whether you are launching a new digital product, modernizing existing systems, or exploring AI for the first time, we help you identify the right path forward.
+          </p>
+        </div>
+      </section>
+
+      {/* FINAL CTA SECTION */}
+      <section id="contact" className="relative z-10 py-20 bg-[#171228]/70 border-t border-[rgba(224,211,255,0.12)]">
+        <div className="max-w-[1160px] mx-auto px-6">
+          <div
+            className="relative overflow-hidden p-8 sm:p-14 rounded-[26px] border border-[rgba(207,179,255,0.3)] shadow-[0_24px_60px_rgba(12,8,24,0.6)] backdrop-blur-md"
+            style={{
+              background:
+                'radial-gradient(circle at 90% 10%, rgba(181,138,248,0.26), transparent 40%), linear-gradient(125deg, rgba(36,27,54,0.96), rgba(22,17,34,0.96))',
+            }}
+          >
+            <div className="text-[#C7A7FF] text-[0.76rem] font-extrabold tracking-[0.18em] uppercase">
+              Let's Build Something Meaningful
+            </div>
+            <h2 className="mt-3 mb-4 max-w-[700px] text-[clamp(2rem,4vw,3.35rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#FBF9FF]">
+              Your Next Big Idea{' '}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(100deg, #F0E6FF, #B58AF7 65%, #8C6CE0)',
+                }}
+              >
+                Starts Here.
+              </span>
+            </h2>
+            <p className="max-w-[680px] text-[#C8C0D6] text-[1rem] mb-3">
+              Have an idea, a business challenge, or a vision for digital transformation? Let's explore how AI and technology can help you turn it into reality.
+            </p>
+            <p className="max-w-[680px] text-[#C8C0D6] text-[1rem]">
+              Partner with LilacTechSys to build smarter solutions, create better experiences, and move your business forward.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3.5">
+              <Link
+                to="/quote"
+                id="final-cta-request-quote-btn"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.92rem] font-bold text-[#171020] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(172,126,255,0.28)]"
+                style={{
+                  background: 'linear-gradient(110deg, #E4D2FF, #B48AF8)',
+                }}
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.92rem] font-bold text-[#F3EDFF] border border-[rgba(218,199,255,0.3)] bg-white/[0.04] hover:bg-white/[0.09] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <span>Talk to Our Team</span>
+              </Link>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

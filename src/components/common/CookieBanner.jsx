@@ -40,7 +40,7 @@ const CookieBanner = () => {
             </div>
 
             <div className="space-y-2 flex-1">
-              <h5 className="text-sm font-semibold text-slate-900 dark:text-white font-['Outfit']">
+              <h5 className="text-sm font-semibold text-slate-900 dark:text-white font-['Poppins']">
                 Cookie & Privacy Choices
               </h5>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">

@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate, Navigate, Outlet } from 'react-router-dom';
 import { 
   LayoutDashboard, Layers, Briefcase, FileText, 
-  Users, MessageSquare, LogOut, ExternalLink, Menu, X, Shield 
+  Users, MessageSquare, LogOut, ExternalLink, Menu, X, Shield, Sparkles 
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import ThemeToggle from '../common/ThemeToggle';
 import ErrorBoundary from '../common/ErrorBoundary';
+import logoImg from '../../assets/MLogo.png';
 
 const AdminLayout = () => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -26,6 +27,7 @@ const AdminLayout = () => {
     { name: 'Insights & Blog', path: '/admin/blogs', icon: FileText },
     { name: 'Careers & Hiring', path: '/admin/careers', icon: Users },
     { name: 'Submissions & Quotes', path: '/admin/submissions', icon: MessageSquare },
+    { name: 'Homepage & Team', path: '/admin/homepage', icon: Sparkles },
   ];
 
   const handleLogout = () => {
@@ -43,7 +45,7 @@ const AdminLayout = () => {
           <div className="w-8 h-8 rounded-lg bg-[#9B7EDE] flex items-center justify-center text-white font-bold text-sm">
             L
           </div>
-          <span className="font-bold text-sm font-['Outfit']">Lilac Admin</span>
+          <span className="font-bold text-sm font-['Poppins']">Lilac Admin</span>
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -65,19 +67,16 @@ const AdminLayout = () => {
       >
         <div>
           {/* Logo Bar */}
-          <div className="p-6 border-b border-slate-100 dark:border-purple-900/20 flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9B7EDE] to-[#4B2E83] flex items-center justify-center text-white font-bold text-base shadow-sm">
-                L
-              </div>
-              <div>
-                <span className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white">
-                  Lilac<span className="text-[#9B7EDE]">Console</span>
-                </span>
-                <span className="block text-[10px] text-purple-600 dark:text-purple-400 font-mono -mt-0.5">
-                  v1.0.0 // SuperAdmin
-                </span>
-              </div>
+          <div className="p-5 border-b border-slate-100 dark:border-purple-900/20 flex items-center justify-between">
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <img
+                src={logoImg}
+                alt="LilacTechSys Console"
+                className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              />
+              <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                Console
+              </span>
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
@@ -113,7 +112,7 @@ const AdminLayout = () => {
           {/* Quick External Swagger Docs Link */}
           <div className="px-4 pb-2">
             <a
-              href={`${import.meta.env.VITE_API_URL || 'https://lilac-dgwy.onrender.com'}/swagger`}
+              href={`${import.meta.env.VITE_API_URL || 'http://localhost:5056'}/swagger`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50/70 dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-800/40 hover:bg-purple-100/80 dark:hover:bg-purple-900/60 transition-all group"

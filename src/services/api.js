@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://lilac-dgwy.onrender.com';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5056';
 
 const api = axios.create({
   baseURL: `${API_BASE_URL}/api/v1`,
@@ -122,13 +122,20 @@ export const newsletterApi = {
 export const testimonialsApi = {
   getAll: (featuredOnly = false) => api.get(`/testimonials?featuredOnly=${featuredOnly}`),
   create: (data) => api.post('/testimonials', data),
+  update: (id, data) => api.put(`/testimonials/${id}`, data),
   delete: (id) => api.delete(`/testimonials/${id}`),
 };
 
 export const teamApi = {
-  getAll: () => api.get('/team'),
+  getAll: (includeInactive = false) => api.get(`/team?includeInactive=${includeInactive}`),
   create: (data) => api.post('/team', data),
+  update: (id, data) => api.put(`/team/${id}`, data),
   delete: (id) => api.delete(`/team/${id}`),
+};
+
+// Homepage Aggregate
+export const homepageApi = {
+  getOverview: () => api.get('/homepage'),
 };
 
 // Dashboard & Auth

@@ -126,7 +126,7 @@ const Careers = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Outfit']"
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Poppins']"
           >
             Build Meaningful Systems. <br />
             <span className="text-lilac-gradient">Elevate Your Career.</span>
@@ -143,7 +143,7 @@ const Careers = () => {
       </section>
 
       {/* Perks & Benefits Bar */}
-      <section className="py-12 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-purple-950/40">
+      <section className="py-12 bg-[#171228]/65 backdrop-blur-[3px] border-y border-[rgba(224,211,255,0.12)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
@@ -153,7 +153,7 @@ const Careers = () => {
               { label: 'Flexible Work Cadence', desc: 'Autonomous time management with focus time and zero micromanagement' },
             ].map((perk) => (
               <div key={perk.label} className="space-y-1">
-                <div className="text-sm font-bold text-[#9B7EDE] font-['Outfit']">{perk.label}</div>
+                <div className="text-sm font-bold text-[#9B7EDE] font-['Poppins']">{perk.label}</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">{perk.desc}</div>
               </div>
             ))}
@@ -215,7 +215,7 @@ const Careers = () => {
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                    <h3 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
                       {job.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
@@ -266,7 +266,7 @@ const Careers = () => {
                 <span className="text-xs font-semibold text-[#9B7EDE] uppercase tracking-wider">
                   Applying for Position
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mt-1">
+                <h3 className="text-xl sm:text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mt-1">
                   {activeJob.title}
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -279,7 +279,7 @@ const Careers = () => {
                   <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="text-base font-bold text-emerald-800 dark:text-emerald-300 font-['Outfit']">
+                  <h4 className="text-base font-bold text-emerald-800 dark:text-emerald-300 font-['Poppins']">
                     Application Submitted!
                   </h4>
                   <p className="text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed">

@@ -40,7 +40,7 @@ const ProjectDetail = () => {
   if (error || !project) {
     return (
       <div className="pt-40 pb-24 max-w-xl mx-auto px-4 text-center">
-        <h2 className="text-2xl font-bold font-['Outfit']">Case Study Not Found</h2>
+        <h2 className="text-2xl font-bold font-['Poppins']">Case Study Not Found</h2>
         <p className="text-sm text-slate-500 mt-2">The case study you requested could not be located.</p>
         <Link to="/portfolio" className="mt-6 inline-block px-6 py-2.5 bg-[#9B7EDE] text-white rounded-xl font-semibold text-sm">
           Return to Portfolio
@@ -72,7 +72,7 @@ const ProjectDetail = () => {
               <span className="text-xs font-semibold px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
                 {project.categoryName}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-['Outfit'] text-slate-900 dark:text-white mt-4">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-['Poppins'] text-slate-900 dark:text-white mt-4">
                 {project.title}
               </h1>
               <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -117,7 +117,7 @@ const ProjectDetail = () => {
                 key={i}
                 className="p-6 rounded-2xl glass-card text-center border border-purple-200/60 dark:border-purple-900/40"
               >
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#9B7EDE] font-['Outfit']">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#9B7EDE] font-['Poppins']">
                   {res.metric}
                 </div>
                 <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">
@@ -137,7 +137,7 @@ const ProjectDetail = () => {
             <div className="lg:col-span-8 space-y-12">
               {/* Challenge */}
               <div>
-                <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+                <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-4">
                   The Enterprise Challenge
                 </h3>
                 <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-purple-950/20 p-6 rounded-2xl border border-slate-200 dark:border-purple-900/30">
@@ -147,7 +147,7 @@ const ProjectDetail = () => {
 
               {/* Solution */}
               <div>
-                <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+                <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-4">
                   The Engineering Solution & Architecture
                 </h3>
                 <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -163,7 +163,7 @@ const ProjectDetail = () => {
               {/* Gallery if present */}
               {project.gallery && project.gallery.length > 0 && (
                 <div>
-                  <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-4">
+                  <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-4">
                     Visual Deliverables & Interface
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -180,7 +180,7 @@ const ProjectDetail = () => {
             {/* Right Meta Sidebar (4 cols) */}
             <div className="lg:col-span-4 space-y-6">
               <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-purple-900/40 space-y-4">
-                <h4 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
+                <h4 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
                   Project Snapshot
                 </h4>
                 <div className="text-xs space-y-3">
@@ -213,7 +213,7 @@ const ProjectDetail = () => {
 
               {/* Consultation Card */}
               <div className="rounded-2xl p-6 bg-gradient-to-br from-[#9B7EDE] to-[#4B2E83] text-white space-y-4 shadow-xl">
-                <h4 className="text-lg font-bold font-['Outfit']">
+                <h4 className="text-lg font-bold font-['Poppins']">
                   Facing Similar Architecture Challenges?
                 </h4>
                 <p className="text-xs text-purple-100 leading-relaxed">

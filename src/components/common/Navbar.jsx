@@ -4,6 +4,7 @@ import { Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, UserCheck, LogIn, L
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import logoImg from '../../assets/MLogo.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,42 +27,38 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
+    { name: 'Industries', path: '/#industries' },
     { name: 'Portfolio', path: '/portfolio' },
     { name: 'Blog', path: '/blog' },
     { name: 'Careers', path: '/careers' },
-    { name: 'About Us', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/';
+    if (path.startsWith('/#')) return false;
     return location.pathname.startsWith(path);
   };
 
   return (
-    <header
+      <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'glass-nav shadow-sm py-3.5'
-          : 'bg-transparent py-5'
+          : 'bg-white/85 dark:bg-[#130F21]/85 backdrop-blur-md py-5 border-b border-purple-100/60 dark:border-[rgba(224,211,255,0.12)]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
-          <Link to="/" className="flex items-center gap-3 group" id="navbar-brand">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9B7EDE] to-[#4B2E83] flex items-center justify-center text-white shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform duration-200">
-              <span className="font-extrabold text-xl font-['Outfit'] tracking-tighter">L</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white tracking-tight flex items-center gap-1.5">
-                Lilac<span className="text-[#9B7EDE]">TechSys</span>
-              </span>
-              <span className="text-[10px] font-medium text-slate-500 dark:text-purple-300/70 tracking-widest uppercase -mt-1 hidden sm:block">
-                Digital Solutions
-              </span>
-            </div>
+          <Link to="/" className="flex items-center gap-2 group py-1" id="navbar-brand">
+            <img
+              src={logoImg}
+              alt="LilacTechSys"
+              className="h-10 sm:h-11 w-auto object-contain transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(155,126,222,0.4)]"
+            />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -116,13 +113,14 @@ const Navbar = () => {
               </Link>
             )}
 
-            {/* Request a Quote Button */}
+            {/* Request a Quote / Start a Project Button */}
             <Link
               to="/quote"
               id="navbar-quote-btn"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#9B7EDE] to-[#4B2E83] text-white text-xs sm:text-sm font-semibold shadow-md shadow-purple-500/25 hover:shadow-lg hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-[#171020] text-xs sm:text-sm font-bold shadow-[0_8px_20px_rgba(172,126,255,0.22)] hover:shadow-[0_12px_26px_rgba(172,126,255,0.34)] hover:-translate-y-0.5 transition-all duration-200"
+              style={{ background: 'linear-gradient(110deg, #E4D2FF, #B48AF8)' }}
             >
-              <span>Request a Quote</span>
+              <span>Start a Project</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

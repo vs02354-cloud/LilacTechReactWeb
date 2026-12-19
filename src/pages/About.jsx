@@ -76,7 +76,7 @@ const About = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Outfit']"
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Poppins']"
           >
             Smart IT Solutions. <br />
             <span className="text-lilac-gradient">Seamless Digital Growth.</span>
@@ -93,14 +93,14 @@ const About = () => {
       </section>
 
       {/* Story & Mission */}
-      <section className="py-20 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-purple-950/40">
+      <section className="py-20 bg-[#171228]/65 backdrop-blur-[3px] border-y border-[rgba(224,211,255,0.12)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
                 Our Story
               </span>
-              <h2 className="text-3xl font-extrabold font-['Outfit'] text-slate-900 dark:text-white">
+              <h2 className="text-3xl font-extrabold font-['Poppins'] text-slate-900 dark:text-white">
                 Engineered from the ground up for stability, performance, and trust.
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -112,11 +112,11 @@ const About = () => {
 
               <div className="pt-2 flex flex-wrap gap-4">
                 <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200/60 dark:border-purple-800/40">
-                  <div className="text-2xl font-extrabold text-[#9B7EDE] font-['Outfit']">8+ Years</div>
+                  <div className="text-2xl font-extrabold text-[#9B7EDE] font-['Poppins']">8+ Years</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">Industry Excellence</div>
                 </div>
                 <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200/60 dark:border-purple-800/40">
-                  <div className="text-2xl font-extrabold text-[#9B7EDE] font-['Outfit']">100%</div>
+                  <div className="text-2xl font-extrabold text-[#9B7EDE] font-['Poppins']">100%</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">On-Time Delivery Rate</div>
                 </div>
               </div>
@@ -140,7 +140,7 @@ const About = () => {
             <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
               Our Principles
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Poppins']">
               The Values That Guide Our Code
             </h2>
           </div>
@@ -161,7 +161,7 @@ const About = () => {
                     <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-[#9B7EDE] flex items-center justify-center mb-5">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Outfit']">
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-['Poppins']">
                       {v.title}
                     </h3>
                     <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -176,13 +176,13 @@ const About = () => {
       </section>
 
       {/* Interactive Timeline */}
-      <section className="py-24 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-purple-950/40">
+      <section className="py-24 bg-[#1B1630]/70 backdrop-blur-[2px] border-y border-[rgba(224,211,255,0.12)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
               Evolutionary Path
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Poppins']">
               Our Growth Journey
             </h2>
           </div>
@@ -198,13 +198,13 @@ const About = () => {
                 className="relative pl-8 sm:pl-10"
               >
                 <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#9B7EDE] border-4 border-white dark:border-slate-900 shadow-sm" />
-                <span className="absolute -left-28 top-0 hidden sm:block text-right w-20 font-bold text-lg text-[#9B7EDE] font-['Outfit']">
+                <span className="absolute -left-28 top-0 hidden sm:block text-right w-20 font-bold text-lg text-[#9B7EDE] font-['Poppins']">
                   {m.year}
                 </span>
                 <span className="sm:hidden inline-block text-xs font-bold text-[#9B7EDE] mb-1 font-mono">
                   {m.year}
                 </span>
-                <h4 className="text-lg font-bold text-slate-900 dark:text-white font-['Outfit']">
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white font-['Poppins']">
                   {m.title}
                 </h4>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
@@ -223,7 +223,7 @@ const About = () => {
             <span className="text-xs font-bold tracking-widest text-[#9B7EDE] uppercase">
               Leadership & Brainpower
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Outfit']">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 font-['Poppins']">
               Meet the Architects Behind LilacTechSys
             </h2>
             <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -252,7 +252,7 @@ const About = () => {
                   <span className="text-[11px] font-semibold text-[#9B7EDE] uppercase tracking-wider">
                     {member.department}
                   </span>
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white font-['Outfit'] mt-1">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white font-['Poppins'] mt-1">
                     {member.fullName}
                   </h4>
                   <p className="text-xs font-medium text-slate-500 dark:text-purple-300/80 mb-3">
@@ -287,18 +287,19 @@ const About = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-[#9B7EDE] to-[#4B2E83] text-white text-center">
+      <section className="py-16 bg-[#171228]/70 border-t border-[rgba(224,211,255,0.12)] text-white text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-['Outfit']">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-['Poppins'] text-[#FBF9FF]">
             Want to Join Our Elite Engineering Team?
           </h2>
-          <p className="mt-3 text-purple-100 text-sm max-w-xl mx-auto">
+          <p className="mt-3 text-[#C1B9D0] text-sm max-w-xl mx-auto">
             We are constantly hiring top-tier full-stack engineers, cloud architects, and UI/UX designers globally.
           </p>
           <div className="mt-6">
             <Link
               to="/careers"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-purple-900 font-bold hover:bg-purple-50 transition-colors shadow-md text-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-[#171020] font-bold hover:-translate-y-0.5 transition-all shadow-md text-sm"
+              style={{ background: 'linear-gradient(110deg, #E4D2FF, #B48AF8)' }}
             >
               <span>Explore Open Positions</span>
               <ArrowRight className="w-4 h-4" />

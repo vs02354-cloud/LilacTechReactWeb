@@ -169,7 +169,7 @@ const AdminDashboard = () => {
     return (
       <div className="py-24 text-center">
         <div className="w-12 h-12 border-4 border-[#9B7EDE] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <h3 className="text-base font-bold font-['Outfit'] text-slate-800 dark:text-slate-200">
+        <h3 className="text-base font-bold font-['Poppins'] text-slate-800 dark:text-slate-200">
           Loading Operational Telemetry...
         </h3>
         <p className="text-xs text-slate-500 mt-1">Connecting to live PostgreSQL intake pipeline...</p>
@@ -194,7 +194,7 @@ const AdminDashboard = () => {
                 {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-['Outfit'] text-slate-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-['Poppins'] text-slate-900 dark:text-white">
               Daily Operations & Status Dashboard
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -204,7 +204,7 @@ const AdminDashboard = () => {
 
           <div className="flex items-center gap-3">
             <a
-              href={`${import.meta.env.VITE_API_URL || 'https://lilac-dgwy.onrender.com'}/swagger`}
+              href={`${import.meta.env.VITE_API_URL || 'http://localhost:5056'}/swagger`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-purple-200 dark:border-purple-800/60 bg-purple-50 dark:bg-purple-950/30 text-purple-700 dark:text-purple-300 text-xs font-semibold hover:bg-purple-100 dark:hover:bg-purple-900/50 transition-all cursor-pointer"
@@ -252,7 +252,7 @@ const AdminDashboard = () => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 font-['Outfit']">
+              <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 font-['Poppins']">
                 Received Today
               </span>
               <div className="w-10 h-10 rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-[#9B7EDE] flex items-center justify-center shadow-sm">
@@ -260,7 +260,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-4xl font-black font-['Outfit'] text-slate-900 dark:text-white">
+              <span className="text-4xl font-black font-['Poppins'] text-slate-900 dark:text-white">
                 {todayMetrics.receivedToday}
               </span>
               <span className="text-xs font-semibold text-purple-600 dark:text-purple-400">
@@ -285,7 +285,7 @@ const AdminDashboard = () => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-['Outfit']">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-['Poppins']">
                 Currently Pending
               </span>
               <div className="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-sm">
@@ -293,7 +293,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-4xl font-black font-['Outfit'] text-slate-900 dark:text-white">
+              <span className="text-4xl font-black font-['Poppins'] text-slate-900 dark:text-white">
                 {todayMetrics.currentlyPending}
               </span>
               <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
@@ -318,7 +318,7 @@ const AdminDashboard = () => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-['Outfit']">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 font-['Poppins']">
                 In Follow-Up Stage
               </span>
               <div className="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-sm">
@@ -326,7 +326,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-4xl font-black font-['Outfit'] text-slate-900 dark:text-white">
+              <span className="text-4xl font-black font-['Poppins'] text-slate-900 dark:text-white">
                 {todayMetrics.inFollowUpStage}
               </span>
               <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
@@ -351,7 +351,7 @@ const AdminDashboard = () => {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-['Outfit']">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-['Poppins']">
                 Completed
               </span>
               <div className="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-sm">
@@ -359,7 +359,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-4xl font-black font-['Outfit'] text-slate-900 dark:text-white">
+              <span className="text-4xl font-black font-['Poppins'] text-slate-900 dark:text-white">
                 {completedCount}
               </span>
               <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -381,7 +381,7 @@ const AdminDashboard = () => {
           <div className="lg:col-span-2 bg-white dark:bg-[#0c0a1a] p-6 rounded-3xl border border-slate-200 dark:border-purple-900/30 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
               <div>
-                <h3 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white">
                   7-Day Inbound Volume vs. Resolution Velocity
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -457,7 +457,7 @@ const AdminDashboard = () => {
           {/* STATUS PIPELINE DISTRIBUTION */}
           <div className="bg-white dark:bg-[#0c0a1a] p-6 rounded-3xl border border-slate-200 dark:border-purple-900/30 shadow-sm flex flex-col justify-between">
             <div>
-              <h3 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white">
                 Intake Stage Distribution
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -522,7 +522,7 @@ const AdminDashboard = () => {
             <div className="mt-6 p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/40">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="block text-xs font-bold text-purple-900 dark:text-purple-200 font-['Outfit']">
+                  <span className="block text-xs font-bold text-purple-900 dark:text-purple-200 font-['Poppins']">
                     First-Contact Target SLA
                   </span>
                   <span className="block text-[11px] text-purple-700 dark:text-purple-300 mt-0.5">
@@ -542,7 +542,7 @@ const AdminDashboard = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h2 className="text-lg font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                  <h2 className="text-lg font-bold font-['Poppins'] text-slate-900 dark:text-white">
                     Tracked Codes & Inbound Pipeline
                   </h2>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
@@ -908,7 +908,7 @@ const AdminDashboard = () => {
                   {selectedSubmission.trackingCode}
                 </span>
                 <div>
-                  <span className="text-sm font-bold font-['Outfit'] text-slate-900 dark:text-white block">
+                  <span className="text-sm font-bold font-['Poppins'] text-slate-900 dark:text-white block">
                     {selectedSubmission.type?.toLowerCase() === 'inquiry' ? 'Inquiry Details' : 'Submission Details'}
                   </span>
                   <span className="text-[10px] text-slate-400">
@@ -1027,7 +1027,7 @@ const AdminDashboard = () => {
                   <Mail className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white">
+                  <h3 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white">
                     Send an Inquiry
                   </h3>
                   <p className="text-[11px] text-slate-400">

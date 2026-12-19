@@ -104,7 +104,7 @@ const AdminProjects = () => {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white">
               Case Studies & Portfolio
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -136,7 +136,7 @@ const AdminProjects = () => {
         {/* Form Modal/Drawer if open */}
         {(editingProject !== null || formData.title) && (
           <div className="glass-card rounded-2xl p-6 border border-[#9B7EDE]/40 space-y-4">
-            <h3 className="text-base font-bold font-['Outfit'] text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold font-['Poppins'] text-slate-900 dark:text-white">
               {editingProject ? `Edit Case Study: ${editingProject.title}` : 'Publish New Case Study'}
             </h3>
 

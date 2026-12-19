@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { LinkedinIcon, TwitterIcon, GithubIcon } from './SocialIcons';
 import { newsletterApi } from '../../services/api';
+import logoImg from '../../assets/MLogo.png';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
@@ -26,14 +27,17 @@ const Footer = () => {
   };
 
   const services = [
+    { name: 'AI Development', slug: 'ai-development' },
+    { name: 'Generative AI', slug: 'generative-ai' },
+    { name: 'AI Agents', slug: 'ai-agents' },
+    { name: 'AI Automation', slug: 'ai-automation' },
+    { name: 'SaaS Solutions', slug: 'saas-solutions' },
     { name: 'Web Development', slug: 'web-development' },
     { name: 'Mobile App Development', slug: 'mobile-app-development' },
-    { name: 'Custom Software', slug: 'custom-software' },
-    { name: 'Cloud & DevOps', slug: 'cloud-and-devops' },
-    { name: 'UI/UX Design', slug: 'ui-ux-design' },
-    { name: 'Cybersecurity & Compliance', slug: 'cybersecurity' },
-    { name: 'IT Consulting & Advisory', slug: 'it-consulting' },
-    { name: 'Maintenance & 24/7 Support', slug: 'maintenance-and-support' },
+    { name: 'Cloud Solutions', slug: 'cloud-and-devops' },
+    { name: 'Data Analytics', slug: 'data-analytics' },
+    { name: 'Cybersecurity', slug: 'cybersecurity' },
+    { name: 'AI Consulting', slug: 'it-consulting' },
   ];
 
   const quickLinks = [
@@ -46,42 +50,41 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-purple-950/40 relative overflow-hidden">
+    <footer className="bg-[#F4F1FA] dark:bg-[#110D1F]/95 text-[#4C4660] dark:text-[#C1B9D0] pt-16 pb-12 border-t border-[#E5DFF3] dark:border-[rgba(224,211,255,0.12)] relative overflow-hidden backdrop-blur-sm">
       {/* Background ambient glow */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#4B2E83]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#9B7EDE]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-10 w-96 h-96 bg-[#9B7EDE]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-[#E2DAF2] dark:border-slate-800">
           {/* Brand Info (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9B7EDE] to-[#4B2E83] flex items-center justify-center text-white shadow-md shadow-purple-500/20">
-                <span className="font-extrabold text-xl font-['Outfit']">L</span>
-              </div>
-              <span className="text-2xl font-bold font-['Outfit'] text-white tracking-tight">
-                Lilac<span className="text-[#9B7EDE]">TechSys</span>
-              </span>
+            <Link to="/" className="inline-block group">
+              <img
+                src={logoImg}
+                alt="LilacTechSys"
+                className="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              />
             </Link>
 
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Smart IT Solutions. Seamless Digital Growth. We architect, engineer, and scale enterprise cloud platforms, bespoke applications, and resilient digital architectures.
+            <p className="text-sm text-[#4C4660] dark:text-[#a9a3b5] max-w-sm leading-relaxed">
+              Building intelligent technology for a smarter future. Helping businesses innovate, automate, and grow through digital solutions.
             </p>
 
-            <div className="pt-2 space-y-2 text-sm text-slate-400">
+            <div className="pt-2 space-y-2 text-sm text-[#4C4660] dark:text-[#a9a3b5]">
               <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[#9B7EDE] shrink-0" />
-                <span>Tech Park Blvd, Suite 400, Silicon Corridor</span>
+                <MapPin className="w-4 h-4 text-[#6D4AC9] dark:text-[#c7a7ff] shrink-0" />
+                <span>India · Canada · Global Reach</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#9B7EDE] shrink-0" />
-                <a href="mailto:solutions@lilactechsys.com" className="hover:text-white transition-colors">
-                  solutions@lilactechsys.com
+                <Mail className="w-4 h-4 text-[#6D4AC9] dark:text-[#c7a7ff] shrink-0" />
+                <a href="mailto:hello@lilactechsys.com" className="hover:text-[#6D4AC9] dark:hover:text-white transition-colors">
+                  hello@lilactechsys.com
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#9B7EDE] shrink-0" />
-                <span>+1 (800) 545-2283 / +91 (80) 4122-8900</span>
+                <Phone className="w-4 h-4 text-[#6D4AC9] dark:text-[#c7a7ff] shrink-0" />
+                <span>+1-3689995089, +91-9399551898</span>
               </div>
             </div>
 
@@ -91,7 +94,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LilacTechSys on LinkedIn"
-                className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-[#9B7EDE] hover:text-white flex items-center justify-center transition-colors text-slate-400"
+                className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-[#E2DAF2] dark:border-transparent hover:bg-[#6D4AC9] hover:text-white flex items-center justify-center transition-colors text-[#5C5572] dark:text-slate-400"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
@@ -100,7 +103,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LilacTechSys on Twitter"
-                className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-[#9B7EDE] hover:text-white flex items-center justify-center transition-colors text-slate-400"
+                className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-[#E2DAF2] dark:border-transparent hover:bg-[#6D4AC9] hover:text-white flex items-center justify-center transition-colors text-[#5C5572] dark:text-slate-400"
               >
                 <TwitterIcon className="w-4 h-4" />
               </a>
@@ -109,7 +112,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LilacTechSys on GitHub"
-                className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-[#9B7EDE] hover:text-white flex items-center justify-center transition-colors text-slate-400"
+                className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-[#E2DAF2] dark:border-transparent hover:bg-[#6D4AC9] hover:text-white flex items-center justify-center transition-colors text-[#5C5572] dark:text-slate-400"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -118,7 +121,7 @@ const Footer = () => {
 
           {/* Core Services */}
           <div>
-            <h4 className="text-white font-semibold text-sm tracking-wider uppercase mb-4 font-['Outfit']">
+            <h4 className="text-[#141022] dark:text-white font-semibold text-sm tracking-wider uppercase mb-4 font-['Poppins']">
               Core Services
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -126,7 +129,7 @@ const Footer = () => {
                 <li key={service.slug}>
                   <Link
                     to={`/services/${service.slug}`}
-                    className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-1 group"
+                    className="text-[#524C66] dark:text-slate-400 hover:text-[#6D4AC9] dark:hover:text-purple-300 transition-colors flex items-center gap-1 group"
                   >
                     <span>{service.name}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -134,8 +137,8 @@ const Footer = () => {
                 </li>
               ))}
               <li>
-                <Link to="/services" className="text-purple-400 hover:underline text-xs font-semibold">
-                  View All 8 Services →
+                <Link to="/services" className="text-[#6D4AC9] dark:text-[#c7a7ff] hover:underline text-xs font-semibold">
+                  View All {services.length} Services →
                 </Link>
               </li>
             </ul>
@@ -143,13 +146,13 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold text-sm tracking-wider uppercase mb-4 font-['Outfit']">
+            <h4 className="text-[#141022] dark:text-white font-semibold text-sm tracking-wider uppercase mb-4 font-['Poppins']">
               Company
             </h4>
             <ul className="space-y-2.5 text-sm">
               {quickLinks.map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-slate-400 hover:text-purple-300 transition-colors">
+                  <Link to={link.path} className="text-[#524C66] dark:text-slate-400 hover:text-[#6D4AC9] dark:hover:text-purple-300 transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -159,10 +162,10 @@ const Footer = () => {
 
           {/* Newsletter Subscribe */}
           <div>
-            <h4 className="text-white font-semibold text-sm tracking-wider uppercase mb-4 font-['Outfit']">
+            <h4 className="text-[#141022] dark:text-white font-semibold text-sm tracking-wider uppercase mb-4 font-['Poppins']">
               Tech Radar Newsletter
             </h4>
-            <p className="text-xs text-slate-400 mb-3 leading-relaxed">
+            <p className="text-xs text-[#524C66] dark:text-slate-400 mb-3 leading-relaxed">
               Bi-weekly engineering memos on cloud resilience, zero-trust security, and modern web architectures.
             </p>
 
@@ -174,7 +177,7 @@ const Footer = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter corporate email"
                   id="newsletter-email-input"
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#9B7EDE] focus:ring-1 focus:ring-[#9B7EDE] transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800/80 border border-[#DCD4F0] dark:border-slate-700 rounded-xl text-sm text-[#141022] dark:text-white placeholder-[#8D85A3] dark:placeholder-slate-500 focus:outline-none focus:border-[#7C5CE0] focus:ring-1 focus:ring-[#7C5CE0] transition-all"
                   required
                 />
                 <button
@@ -182,36 +185,36 @@ const Footer = () => {
                   id="newsletter-submit-btn"
                   disabled={status.state === 'loading'}
                   aria-label="Subscribe to newsletter"
-                  className="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-[#9B7EDE] hover:bg-[#8B6DD0] text-white rounded-lg flex items-center justify-center transition-colors disabled:opacity-50"
+                  className="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-[#7C5CE0] hover:bg-[#5B3BA8] text-white rounded-lg flex items-center justify-center transition-colors disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               {status.state === 'success' && (
-                <p className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-1 mt-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{status.message}</span>
                 </p>
               )}
               {status.state === 'error' && (
-                <p className="text-xs text-rose-400 mt-1">{status.message}</p>
+                <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{status.message}</p>
               )}
             </form>
           </div>
         </div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#6B6480] dark:text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} LilacTechSys Solutions Inc. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-slate-400 transition-colors">
+            <Link to="/privacy" className="hover:text-[#141022] dark:hover:text-slate-400 transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="hover:text-slate-400 transition-colors">
+            <Link to="/terms" className="hover:text-[#141022] dark:hover:text-slate-400 transition-colors">
               Terms of Service
             </Link>
-            <Link to="/admin/login" className="hover:text-purple-400 transition-colors">
+            <Link to="/admin/login" className="hover:text-[#6D4AC9] dark:hover:text-purple-400 transition-colors">
               Staff Portal
             </Link>
           </div>

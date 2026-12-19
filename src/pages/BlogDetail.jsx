@@ -40,7 +40,7 @@ const BlogDetail = () => {
   if (error || !post) {
     return (
       <div className="pt-40 pb-24 max-w-xl mx-auto px-4 text-center">
-        <h2 className="text-2xl font-bold font-['Outfit']">Article Not Found</h2>
+        <h2 className="text-2xl font-bold font-['Poppins']">Article Not Found</h2>
         <p className="text-sm text-slate-500 mt-2">The article you are looking for has been moved or retired.</p>
         <Link to="/blog" className="mt-6 inline-block px-6 py-2.5 bg-[#9B7EDE] text-white rounded-xl font-semibold text-sm">
           Return to All Articles
@@ -79,7 +79,7 @@ const BlogDetail = () => {
             {post.categoryName}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-['Outfit'] text-slate-900 dark:text-white mt-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-['Poppins'] text-slate-900 dark:text-white mt-4 leading-tight">
             {post.title}
           </h1>
 
@@ -144,7 +144,7 @@ const BlogDetail = () => {
           {/* Related Articles */}
           {post.relatedPosts && post.relatedPosts.length > 0 && (
             <div className="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800">
-              <h3 className="text-xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-6">
+              <h3 className="text-xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-6">
                 Related Technical Reading
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -158,7 +158,7 @@ const BlogDetail = () => {
                       <div className="h-32 rounded-xl overflow-hidden bg-slate-800 mb-3">
                         <img src={rel.coverImageUrl} alt={rel.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                       </div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white font-['Outfit'] line-clamp-2 group-hover:text-[#9B7EDE]">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-white font-['Poppins'] line-clamp-2 group-hover:text-[#9B7EDE]">
                         {rel.title}
                       </h4>
                     </div>

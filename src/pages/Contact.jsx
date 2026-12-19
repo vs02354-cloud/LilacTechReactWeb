@@ -49,14 +49,14 @@ const Contact = () => {
     {
       city: 'Silicon Valley (HQ)',
       address: 'Tech Park Blvd, Suite 400, Silicon Corridor, CA 94025',
-      phone: '+1 (800) 545-2283',
+      phone: '+1-3689995089',
       email: 'us@lilactechsys.com',
       hours: 'Mon - Fri, 8:00 AM - 6:00 PM PST',
     },
     {
       city: 'Bangalore Tech Center',
       address: 'Indiranagar IT Hub, 100ft Road, Bangalore, KA 560038',
-      phone: '+91 (80) 4122-8900',
+      phone: '+91-9399551898',
       email: 'apac@lilactechsys.com',
       hours: 'Mon - Fri, 9:00 AM - 7:00 PM IST',
     },
@@ -91,7 +91,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Outfit']"
+            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-['Poppins']"
           >
             Connect With Our <br />
             <span className="text-lilac-gradient">Solutions Architects</span>
@@ -113,7 +113,7 @@ const Contact = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left: Contact Form (7 cols) */}
             <div className="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-purple-900/40">
-              <h3 className="text-2xl font-bold font-['Outfit'] text-slate-900 dark:text-white mb-2">
+              <h3 className="text-2xl font-bold font-['Poppins'] text-slate-900 dark:text-white mb-2">
                 Send an Inquiry
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-8">
@@ -235,7 +235,7 @@ const Contact = () => {
                     key={office.city}
                     className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-purple-900/40 space-y-2"
                   >
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit'] flex items-center gap-2">
+                    <h4 className="text-base font-bold text-slate-900 dark:text-white font-['Poppins'] flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-[#9B7EDE]" />
                       <span>{office.city}</span>
                     </h4>
